@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Interactif</title>
+</head>
+
+<body>
+
+    <h1>Quiz Interactif en JavaScript</h1>
+
+    <button onclick="lancerQuiz()">faire le teste</button>
+
+    <script>
+        
+        const QUESTIONS = [
+            ["Combien de doigts avons-nous sur une main ", "5"],
+            ["Combien font 2 + 6 ?", "8"],
+            ["Combien de jours y a-t-il dans une semaine ?", "7"]
+        ];
+    
+        
+        function lancerQuiz() {
+            let score = 0; 
+
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                let question = QUESTIONS[i][0];
+                let bonneReponse = QUESTIONS[i][1];
+
+                
+                let reponse = prompt(question);
+
+                
+                if (reponse !== null && reponse.toLowerCase() === bonneReponse.toLowerCase()) {
+                    alert("Réponse vrai !");
+                    score++;
+                } else {
+                    alert("Réponse fausse !");
+                }
+            }
+
+        
+            alert("Vous avez répondu correctement à " + score + " questions sur " + QUESTIONS.length + ".");
+        }
+    </script>
+
+</body>
+</html>
